@@ -1,0 +1,56 @@
+schema_version: 1
+
+context:
+  name: connection_pool
+  version: "3.0.3"
+  ruby_min: "3.3"
+
+package:
+  name: rb-connection_pool
+  version: ${{ version }}
+
+source:
+  url: https://rubygems.org/downloads/${{ name }}-${{ version }}.gem
+  sha256: e0f8ee3ee0039396753e06e8a2dde0ef028e40f7df29e97f57da7577c489cb5e
+
+build:
+  number: 0
+  noarch: generic
+  script:
+    - gem install -N -l -V --norc --ignore-dependencies ${{ name }}-${{ version }}.gem
+    - gem unpack ${{ name }}-${{ version }}.gem
+
+requirements:
+  host:
+    - ruby ${{ ruby_min }}.*
+  run:
+    - ruby >=${{ ruby_min }}
+
+tests:
+  - package_contents:
+      files:
+        - share/rubygems/gems/${{ name }}-${{ version }}/lib/connection_pool.rb
+        - share/rubygems/specifications/${{ name }}-${{ version }}.gemspec
+  - script:
+      - ruby -r connection_pool -e 'exit 0'
+    requirements:
+      run:
+        - ruby ${{ ruby_min }}.*
+  - script:
+      - ruby -r connection_pool -e 'exit 0'
+    requirements:
+      run:
+        - ruby 4.0.*
+
+about:
+  homepage: https://rubygems.org/gems/connection_pool
+  license: MIT
+  license_file: ${{ name }}-${{ version }}/LICENSE
+  summary: Generic connection pool for Ruby
+  documentation: https://www.rubydoc.info/gems/connection_pool
+  repository: https://github.com/mperham/connection_pool
+
+extra:
+  recipe-maintainers:
+    - svengiegerich
+    - janjagusch
